@@ -1,0 +1,33 @@
+def sum_digits(n):
+    if n == 0:
+        return 0
+    return (n % 10) + sum_digits(n // 10)
+
+print("Sum of Digits")
+print(sum_digits(1234))
+print(sum_digits(507))
+print(sum_digits(9876))
+print(sum_digits(5))
+print(sum_digits(0))
+def binary_search(arr, target, left=0, right=None):
+    if right is None:
+        right = len(arr) - 1
+    if left > right:
+        return -1
+    mid = (left + right) // 2
+    if arr[mid] == target:
+        return mid
+    elif target < arr[mid]:
+        return binary_search(arr, target, left, mid - 1)
+    else:
+        return binary_search(arr, target, mid + 1, right)
+
+
+print("Recursive Binary Search")
+arr = [2, 5, 8, 12, 16, 23, 38]
+print(binary_search(arr, 16))
+print(binary_search(arr, 2))
+print(binary_search(arr, 38))
+print(binary_search(arr, 10))
+print(binary_search([], 5))
+print(binary_search([7], 7))
